@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLoc - Location de Voitures</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            height: 100px;
+           
+        }
+
+        .logo {
+           width: 140px;
+           height: 100px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Catalogue Section */
+        .catalogue {
+            background-color: var(--light-color);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .car-details {
+            padding: 20px;
+        }
+
+        .car-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .car-title h3 {
+            font-size: 1.3rem;
+        }
+
+        .car-price {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .car-features {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            color: #777;
+        }
+
+        .car-feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* NOUVELLE SECTION : Suivez-nous sur les réseaux sociaux */
+        .social-section {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .social-section .section-title {
+            color: white;
+        }
+
+        .social-section .section-title::after {
+            background-color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-10px);
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .tiktok {
+            background-color: #000000;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        .icon-container i {
+            font-size: 36px;
+            color: white;
+        }
+
+        .social-name {
+            color: #ecf0f1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .social-text {
+            margin-top: 30px;
+            color: #bdc3c7;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+            }
+
+            .social-icons {
+                gap: 25px;
+            }
+
+            .icon-container {
+                width: 70px;
+                height: 70px;
+            }
+
+            .icon-container i {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-icons {
+                gap: 15px;
+            }
+
+            .icon-container {
+                width: 60px;
+                height: 60px;
+            }
+
+            .icon-container i {
+                font-size: 24px;
+            }
+
+            .social-name {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/1234567890?text=Bonjour, je souhaite réserver une voiture" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <img src="car.png" alt="" class="logo">
+                
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#catalogue">Catalogue</a></li>
+                    <li><a href="#process">Processus</a></li>
+                    <li><a href="#social">Réseaux sociaux</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h1>Location de Voitures de Prestige</h1>
+            <p>Découvrez notre large gamme de véhicules pour tous vos déplacements. Réservez en ligne et profitez de nos tarifs compétitifs.</p>
+            <a href="#catalogue" class="btn">Voir le catalogue</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Location à Court Terme</h3>
+                    <p>Louez une voiture pour quelques jours ou semaines avec des tarifs avantageux.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Location à Long Terme</h3>
+                    <p>Des solutions de location sur mesure pour des périodes prolongées.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Assurance Complète</h3>
+                    <p>Votre sécurité est notre priorité avec des assurances adaptées à vos besoins.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Kilométrage Illimité</h3>
+                    <p>Profitez de kilomètres illimités sur la plupart de nos véhicules.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue Section -->
+    <section class="catalogue" id="catalogue">
+        <div class="container">
+            <h2 class="section-title">Notre Catalogue</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+              <!--  <button class="filter-btn" data-filter="economique">Économique</button>
+                <button class="filter-btn" data-filter="compacte">Compacte</button>
+                <button class="filter-btn" data-filter="suv">SUV</button>
+                <button class="filter-btn" data-filter="luxe">Luxe</button>-->
+            </div>
+            <div class="cars-grid">
+                <!-- Voiture 1 -->
+                <div class="car-card" data-category="economique">
+                    <div class="car-image" style="background-image: url(tt/images\ \(1\).jfif);"></div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3> Clio</h3>
+                            <span class="car-price"> </span>
+                        </div>
+                        <div class="car-features">
+                            <div class="car-feature">
+                                <i class="fas fa-user"></i>
+                                <span>5 places</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-car"></i>
+                                <span>Manuelle</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                            </div>
+                        </div>
+                        <a href="Https//:wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+                    </div>
+                </div>
+                <!-- Hyundai Accent -->
+<div class="car-card" data-category="economique">
+    <div class="car-image" style="background-image: url('https://leseco.ma/wp-content/uploads/2024/01/Accent-2024.jpg');"></div>
+    <div class="car-details">
+        <div class="car-title">
+            <h3>Hyundai Accent</h3>
+        </div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Automatique</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Essence</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- T-Roc -->
+<div class="car-card" data-category="suv">
+    <div class="car-image" style="background-image: url('https://apiv2.autonews.ma/wp-content/uploads/2025/05/volkswagen-t-roc-2022-maroc-autonews-face.jpg');"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>T-Roc</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Automatique</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Diesel</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Golf 8 -->
+<div class="car-card" data-category="compacte">
+    <div class="car-image" style="background-image: url('https://www.largus.fr/images/styles/max_1300x1300/public/2024-11/volkswagen-golf-8-2024-001.jpg');"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Golf 8</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Automatique</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Essence</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Range Rover -->
+<div class="car-card" data-category="luxe">
+    <div class="car-image" style="background-image: url(tt/téléchargement\ \(1\).jfif);"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Range Rover</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Automatique</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Diesel</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Mégane -->
+<div class="car-card" data-category="compacte">
+    <div class="car-image" style="background-image: url('https://www.largus.fr/images/styles/max_1300x1300/public/images/img_1495.jpg');"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Mégane</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Manuelle</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Diesel</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Cupra -->
+<div class="car-card" data-category="sport">
+    <div class="car-image" style="background-image: url('https://www.cupraofficial.fr/content/dam/public/cupra-website/cars/leon/automatic-gallery-pure-magnetism/cupra-leon-5d-black-edition-exterior-design.jpg');"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Cupra</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Automatique</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Essence</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Kia -->
+<div class="car-card" data-category="economique">
+    <div class="car-image" style="background-image: url('https://i.gaw.to/content/photos/52/16/521684-2023-kia-sportage-inspired-movement-in-the-right-direction.jpeg');"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Kia</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Manuelle</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Essence</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Seat -->
+<div class="car-card" data-category="economique">
+    <div class="car-image" style="background-image: url('https://www.wandaloo.com/files/Voiture-Neuve/seat/SEAT-Tarraco-2023-Neuve-Maroc-18.jpg');"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Seat</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Manuelle</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Diesel</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+<!-- Peugeot 208 -->
+<div class="car-card" data-category="economique">
+    <div class="car-image" style="background-image: url(tt/téléchargement\ \(2\).jfif);"></div>
+    <div class="car-details">
+        <div class="car-title"><h3>Peugeot 208</h3></div>
+        <div class="car-features">
+            <div class="car-feature"><i class="fas fa-user"></i><span>5 places</span></div>
+            <div class="car-feature"><i class="fas fa-car"></i><span>Automatique</span></div>
+            <div class="car-feature"><i class="fas fa-gas-pump"></i><span>Essence</span></div>
+        </div>
+        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+    </div>
+</div>
+
+                
+                <!-- Voiture 2 -->
+                <div class="car-card" data-category="compacte">
+                    <div class="car-image" style="background-image: url(tt/dacia);"></div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>dacia</h3>
+                            <span class="car-price"></span>
+                        </div>
+                        <div class="car-features">
+                            <div class="car-feature">
+                                <i class="fas fa-user"></i>
+                                <span>5 places</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-car"></i>
+                                <span>Automatique</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                            </div>
+                        </div>
+                        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+                    </div>
+                </div>
+                
+                <!-- Voiture 3 -->
+                <div class="car-card" data-category="suv">
+                    <div class="car-image" style="background-image: url(tt/téléchargement.jfif);"></div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>touareg</h3>
+                            <span class="car-price"></span>
+                        </div>
+                        <div class="car-features">
+                            <div class="car-feature">
+                                <i class="fas fa-user"></i>
+                                <span>5 places</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-car"></i>
+                                <span>Automatique</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                            </div>
+                        </div>
+                        <a href="wa.me/212600255269" class="btn btn-accent" target="_blank">Réserver</a>
+                    </div>
+                </div>
+                
+                <!-- Voiture 4 -->
+               <!--<div class="car-card" data-category="luxe">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>Mercedes Classe C</h3>
+                            <span class="car-price">120€/jour</span>
+                        </div>
+                        <div class="car-features">
+                            <div class="car-feature">
+                                <i class="fas fa-user"></i>
+                                <span>5 places</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-car"></i>
+                                <span>Automatique</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Essence</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/1234567890?text=Bonjour, je souhaite réserver la Mercedes Classe C" class="btn btn-accent" target="_blank">Réserver</a>
+                    </div>
+                </div>
+                
+                 Voiture 5 
+                <div class="car-card" data-category="economique">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');"></div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>Dacia Sandero</h3>
+                            <span class="car-price">30€/jour</span>
+                        </div>
+                        <div class="car-features">
+                            <div class="car-feature">
+                                <i class="fas fa-user"></i>
+                                <span>5 places</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-car"></i>
+                                <span>Manuelle</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Essence</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/1234567890?text=Bonjour, je souhaite réserver la Dacia Sandero" class="btn btn-accent" target="_blank">Réserver</a>
+                    </div>
+                </div>
+                
+                 Voiture 6 
+                <div class="car-card" data-category="luxe">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');"></div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>BMW Série 3</h3>
+                            <span class="car-price">110€/jour</span>
+                        </div>
+                        <div class="car-features">
+                            <div class="car-feature">
+                                <i class="fas fa-user"></i>
+                                <span>5 places</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-car"></i>
+                                <span>Automatique</span>
+                            </div>
+                            <div class="car-feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/1234567890?text=Bonjour, je souhaite réserver la BMW Série 3" class="btn btn-accent" target="_blank">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title">Comment Réserver</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choisissez votre voiture</h3>
+                    <p>Parcourez notre catalogue et sélectionnez le véhicule qui correspond à vos besoins.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Contactez-nous</h3>
+                    <p>Utilisez WhatsApp pour nous contacter et vérifier la disponibilité du véhicule.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Confirmez la réservation</h3>
+                    <p>Finalisez votre réservation en fournissant les documents nécessaires.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Récupérez votre voiture</h3>
+                    <p>Venez récupérer votre véhicule à notre agence le jour convenu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVELLE SECTION : Suivez-nous sur les réseaux sociaux -->
+    <section class="social-section" id="social">
+        <div class="container">
+            <h2 class="section-title">Suivez-nous sur les réseaux sociaux</h2>
+            <div class="social-icons">
+                <a href="https://www.tiktok.com/@mycar.auto?_r=1&_t=ZS-91oF4l6J1Iv" class="social-icon">
+                    <div class="icon-container tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <span class="social-name">TikTok</span>
+                </a>
+                <a href="https://www.instagram.com/mycar_auto?igsh=MXZkZXRrdjVoNGs5Mw==" class="social-icon">
+                    <div class="icon-container instagram">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <span class="social-name">Instagram</span>
+                </a>
+                <a href="Https//:wa.me/212600255269" class="social-icon">
+                    <div class="icon-container whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <span class="social-name">WhatsApp</span>
+                </a>
+            </div>
+            <p class="social-text">
+                Restez connecté avec nous sur nos différentes plateformes pour ne rien manquer de nos actualités, 
+                nos nouvelles offres et nos promotions exclusives.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <!--<h3>AutoLoc</h3>
+                    <p>Votre partenaire de confiance pour la location de voitures. Nous proposons une large gamme de véhicules pour tous vos besoins.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#catalogue">Catalogue</a></li>
+                        <li><a href="#process">Processus</a></li>
+                        <li><a href="#social">Réseaux sociaux</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Nos Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Location courte durée</a></li>
+                        <li><a href="#">Location longue durée</a></li>
+                        <li><a href="#">Voitures de luxe</a></li>
+                        <li><a href="#">Services chauffeur</a></li>
+                        <li><a href="#">Assurances</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous pour recevoir nos offres spéciales.</p>
+                    <form>
+                        <input type="email" placeholder="Votre email" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">S'inscrire</button>
+                    </form>-->
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Mycarauto . Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filtrage du catalogue
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const carCards = document.querySelectorAll('.car-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    carCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Menu mobile
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenu.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Fermer le menu mobile en cliquant sur un lien
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Redimensionnement de la fenêtre
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navLinks.style.display = 'flex';
+                } else {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
